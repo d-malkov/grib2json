@@ -56,27 +56,51 @@ public class Launcher {
 
     /**
      * 
-     * @param inputFile
-     * @param outputFile
+     * @param inputFile		"C:\\2022040606gfs.t06z.sfluxgrbf006.grib2"
+     * @param outputFile 	"C:\\grib-data.json"
      * @param dataField
+	 * @param surface
      */
-   	public void transform(String inputFile, String outputFile, String dataField) {
-    	String [] args = new String[13];
-    	args[0] = "--compact";
-    	args[1] = "-c";
-    	args[2] = "--names";
-    	args[3] = "--data";
-    	args[4] = "--fp";
-    	args[5] = dataField;
-    	args[6] = "--fs";
-    	args[7] = "103";
-    	args[8] = "--fv";
-    	args[9] = "10.0";
-    	args[10] = "--output";
-//    	args[11] = "C:\\wind-data.json";
-    	args[11] = outputFile;
-//    	args[12] = "C:\\2022040606gfs.t06z.sfluxgrbf006.grib2";
-    	args[12] = inputFile;
+   	public void transform(String inputFile, String outputFile, String dataField, boolean surface) {
+		
+		String [] args = null;
+		
+		if (surface) {
+			
+			args = new String[11];
+			
+			args[0] = "--compact";
+			args[1] = "-c";
+			args[2] = "--names";
+			args[3] = "--data";
+			args[4] = "--fp";
+			args[5] = dataField;
+			args[6] = "--fv";
+			args[7] = "10.0";
+			args[8] = "--output";
+			args[9] = outputFile;
+			args[10] = inputFile;
+			
+		} else {
+			
+			args = new String[9];
+			
+			args[0] = "--compact";
+			args[1] = "-c";
+			args[2] = "--names";
+			args[3] = "--data";
+			args[4] = "--fp";
+			args[5] = dataField;
+			args[6] = "--output";
+			args[7] = outputFile;
+			args[8] = inputFile;
+			
+		}
+		
+		// 2 U-component_of_wind
+		// 3 V-component_of_wind
+		// 7 Precipitation rate
+		// 39 Frozen content rate
     	
         try {
             Options options = CliFactory.parseArguments(Options.class, args);
